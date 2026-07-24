@@ -1,0 +1,58 @@
+import random
+
+# Symbols (8 pairs)
+symbols = ["A", "A", "B", "B", "C", "C", "D", "D",
+           "E", "E", "F", "F", "G", "G", "H", "H"]
+
+random.shuffle(symbols)
+
+board = symbols[:]
+revealed = ["*"] * 16
+
+def display_board():
+    print("\nBoard:")
+    for i in range(16):
+        print(f"{revealed[i]:2}", end=" ")
+        if (i + 1) % 4 == 0:
+            print()
+
+    print("\nPositions:")
+    for i in range(16):
+        print(f"{i:2}", end=" ")
+        if (i + 1) % 4 == 0:
+            print()
+
+matches = 0
+
+while matches < 8:
+    display_board()
+
+    try:
+        first = int(input("\nEnter first position (0-15): "))
+        second = int(input("Enter second position (0-15): "))
+
+        if first == second:
+            print("Choose different positions!")
+            continue
+
+        if revealed[first] != "*" or revealed[second] != "*":
+            print("One of these positions is already matched!")
+            continue
+
+        revealed[first] = board[first]
+        revealed[second] = board[second]
+
+        display_board()
+
+        if board[first] == board[second]:
+            print("✅ Match Found!")
+            matches += 1
+        else:
+            print("❌ Not a Match!")
+            revealed[first] = "*"
+            revealed[second] = "*"
+
+    except (ValueError, IndexError):
+        print("Invalid input! Enter numbers from 0 to 15.")
+
+print("\n🎉 Congratulations! You matched all pairs!")
